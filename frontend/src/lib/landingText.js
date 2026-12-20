@@ -5,7 +5,7 @@ export const LANDING = {
     ld_navProblem: 'The problem', ld_navHow: 'How it works', ld_navBrain: 'The hard part', ld_navFeatures: 'Features', ld_navAws: 'Built on AWS', ld_navFaq: 'FAQ',
     ld_login: 'Log in', ld_signup: 'Sign up',
     ld_opening: 'Opening demo…', ld_openTrips: 'Open my trips', ld_tryDemo: 'Try the live demo', ld_createAcc: 'Create free account',
-    ld_demoNote: 'The demo opens with sample trips timed around right now. No sign-up needed.',
+    ld_demoNote: 'The demo opens with ready-made trips timed around right now. No sign-up needed.',
 
     ld_chip: 'Winter fog · two trains · one connection',
     ld_h1a: 'Your first train is late.',
@@ -125,21 +125,21 @@ export const LANDING = {
     ld_aws4: 'Email and SMS alerts', ld_aws5: 'Sign up, log in, Google login', ld_aws6: 'API and website hosting', ld_aws7: '"What should I do?" helper',
 
     ld_faqTitle: 'Questions',
-    ld_q1: 'Where does the train data come from?', ld_a1: 'For this hackathon build, Fog Mode uses a sample timetable and a practice live feed that is patchy on purpose. The feed is one small part of the code, so a real train API can plug in later.',
+    ld_q1: 'Where does the train data come from?', ld_a1: 'Live train delays and platforms come from RailRadar, and the fog forecast comes from Open-Meteo. If live updates are late or missing, Fog Mode adds safety time and never says Safe on old data. The demo trips use a practice feed so you can try the Fog Simulator.',
     ld_q2: 'How do you decide when to alert?', ld_a2: 'Every check gives a status. We alert only when it changes. Small changes wait for one more update, so one noisy reading does not spam you. A likely miss, a big jump, or less than 30 minutes left alerts at once.',
     ld_q3: 'What if the train stops sending updates?', ld_a3: 'Old data adds extra safety time and lowers confidence. After 30 minutes without updates we never show Safe, and we send a "live updates lost" alert with your backup train.',
-    ld_q4: 'Can I use any station?', ld_a4: 'Yes. Type any station, or pick one of the suggestions. For routes in our sample timetable you can also pick the train from a list.',
+    ld_q4: 'Can I use any station?', ld_a4: 'Yes. Type any station, or pick one of the suggestions. Then press "Find real trains" to pick a real train running between them.',
     ld_q5: 'Do I need to install anything?', ld_a5: 'No. It works in the browser on phone and laptop. Alerts come in the app, by email or by SMS.',
 
     ld_ctaTitle: 'Get home this winter, even through the fog.',
     ld_ctaSub: 'Open the demo and press "Fog builds up" to watch Fog Mode decide, live.',
-    ld_footer: 'Fog Mode · Built for WeMakeDevs × AWS Winter Hacks 2026 · Sample train data for demo use',
+    ld_footer: 'Fog Mode · Built for WeMakeDevs × AWS Winter Hacks 2026 · Live train data from RailRadar · Weather from Open-Meteo',
   },
   hi: {
     ld_navProblem: 'समस्या', ld_navHow: 'कैसे काम करता है', ld_navBrain: 'मुश्किल हिस्सा', ld_navFeatures: 'फ़ीचर', ld_navAws: 'AWS पर बना', ld_navFaq: 'सवाल',
     ld_login: 'लॉग इन', ld_signup: 'साइन अप',
     ld_opening: 'डेमो खुल रहा है…', ld_openTrips: 'मेरी यात्राएँ खोलें', ld_tryDemo: 'लाइव डेमो देखें', ld_createAcc: 'मुफ़्त अकाउंट बनाएँ',
-    ld_demoNote: 'डेमो में अभी के समय के हिसाब से सैंपल यात्राएँ खुलती हैं। साइन अप की ज़रूरत नहीं।',
+    ld_demoNote: 'डेमो में अभी के समय के हिसाब से तैयार यात्राएँ खुलती हैं। साइन अप की ज़रूरत नहीं।',
 
     ld_chip: 'सर्दी का कोहरा · दो ट्रेनें · एक कनेक्शन',
     ld_h1a: 'आपकी पहली ट्रेन लेट है।',
@@ -259,14 +259,14 @@ export const LANDING = {
     ld_aws4: 'ईमेल और SMS अलर्ट', ld_aws5: 'साइन अप, लॉग इन, Google लॉग इन', ld_aws6: 'API और वेबसाइट होस्टिंग', ld_aws7: '"क्या करूँ?" मददगार',
 
     ld_faqTitle: 'सवाल',
-    ld_q1: 'ट्रेन का डेटा कहाँ से आता है?', ld_a1: 'हैकाथॉन के इस वर्ज़न में Fog Mode सैंपल टाइमटेबल और एक अभ्यास वाली लाइव फ़ीड इस्तेमाल करता है, जो जानबूझकर अधूरी है। फ़ीड कोड का एक छोटा हिस्सा है, इसलिए बाद में असली ट्रेन API जोड़ी जा सकती है।',
+    ld_q1: 'ट्रेन का डेटा कहाँ से आता है?', ld_a1: 'लाइव ट्रेन देरी और प्लेटफ़ॉर्म RailRadar से आते हैं, और कोहरे का पूर्वानुमान Open-Meteo से। अगर लाइव अपडेट देर से आएँ या न आएँ, तो Fog Mode सेफ्टी टाइम जोड़ता है और पुराने डेटा पर कभी "सुरक्षित" नहीं कहता। डेमो यात्राएँ अभ्यास फ़ीड इस्तेमाल करती हैं ताकि आप Fog Simulator आज़मा सकें।',
     ld_q2: 'आप कैसे तय करते हैं कि कब अलर्ट भेजें?', ld_a2: 'हर जाँच एक स्थिति देती है। हम तभी अलर्ट भेजते हैं जब वह बदलती है। छोटे बदलाव पर एक और अपडेट का इंतज़ार करते हैं, ताकि एक गलत रीडिंग से स्पैम न हो। ट्रेन छूटने का खतरा, बड़ा बदलाव, या 30 मिनट से कम समय हो तो तुरंत अलर्ट।',
     ld_q3: 'अगर ट्रेन अपडेट भेजना बंद कर दे तो?', ld_a3: 'पुराना डेटा अतिरिक्त सेफ्टी समय जोड़ता है और भरोसा घटाता है। 30 मिनट तक अपडेट न आए तो हम कभी "सुरक्षित" नहीं दिखाते, और आपकी बैकअप ट्रेन के साथ "लाइव अपडेट बंद" अलर्ट भेजते हैं।',
-    ld_q4: 'क्या मैं कोई भी स्टेशन चुन सकता/सकती हूँ?', ld_a4: 'हाँ। कोई भी स्टेशन लिखें या सुझावों में से चुनें। हमारे सैंपल टाइमटेबल वाले रूट पर आप सूची से ट्रेन भी चुन सकते हैं।',
+    ld_q4: 'क्या मैं कोई भी स्टेशन चुन सकता/सकती हूँ?', ld_a4: 'हाँ। कोई भी स्टेशन लिखें या सुझाव में से चुनें। फिर "असली ट्रेनें खोजें" दबाकर उनके बीच चलने वाली असली ट्रेन चुनें।',
     ld_q5: 'क्या कुछ इंस्टॉल करना होगा?', ld_a5: 'नहीं। यह फ़ोन और लैपटॉप के ब्राउज़र में चलता है। अलर्ट ऐप में, ईमेल से या SMS से आते हैं।',
 
     ld_ctaTitle: 'इस सर्दी घर पहुँचें, कोहरे में भी।',
     ld_ctaSub: 'डेमो खोलें और "कोहरा बढ़ाएँ" दबाकर देखें कि Fog Mode लाइव कैसे फ़ैसला करता है।',
-    ld_footer: 'Fog Mode · WeMakeDevs × AWS Winter Hacks 2026 के लिए बना · डेमो के लिए सैंपल ट्रेन डेटा',
+    ld_footer: 'Fog Mode · WeMakeDevs × AWS Winter Hacks 2026 के लिए बना · लाइव ट्रेन डेटा RailRadar से · मौसम Open-Meteo से',
   },
 };
