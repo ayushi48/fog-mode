@@ -22,7 +22,7 @@ Built for **WeMakeDevs × AWS Winter Hacks 2026** (Fog Mode idea) by **Ayushi Ku
 
 **🔗 Live app:** https://main.dvf9ekhu670u4.amplifyapp.com (click **"Log in as demo"**, or sign in with Google)
 
-**🎬 Demo video (under 3 min):** _YouTube link coming soon_
+**🎬 Demo video (under 3 min):** https://youtu.be/Q470mlnriFE
 
 ---
 
