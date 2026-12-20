@@ -35,14 +35,23 @@ export async function getToken() {
   return load()?.token || null;
 }
 
+// Error with a code the login page turns into a friendly, translated message.
+function coded(e, map) {
+  const code = map[e.status];
+  if (!code) throw e;
+  const err = new Error(code);
+  err.code = code;
+  throw err;
+}
+
 export async function login(email, password) {
-  const s = await publicApi.post('/auth/login', { email, password });
+  const s = await publicApi.post('/auth/login', { email, password }).catch((e) => coded(e, { 404: 'not_registered', 401: 'wrong_password' }));
   save(s);
   return s.user;
 }
 
 export async function signup(name, email, password) {
-  const s = await publicApi.post('/auth/signup', { name, email, password });
+  const s = await publicApi.post('/auth/signup', { name, email, password }).catch((e) => coded(e, { 409: 'already_registered' }));
   save(s);
   return s.user;
 }

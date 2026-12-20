@@ -33,14 +33,27 @@ Amplify.configure({
 
 export const googleAvailable = env.googleEnabled && Boolean(env.cognitoDomain);
 
+// Name and email come from the ID token. (Google logins get tokens without the
+// scope that fetchUserAttributes needs, so that call failed and the app thought
+// nobody was logged in.) fetchUserAttributes is only a fallback.
 export async function currentUser() {
   try {
     const u = await getCurrentUser();
-    const attrs = await fetchUserAttributes();
-    return { sub: u.userId, email: attrs.email, name: attrs.name || attrs.email?.split('@')[0] };
+    const claims = (await fetchAuthSession()).tokens?.idToken?.payload || {};
+    let { email, name } = claims;
+    if (!email) {
+      try { ({ email, name } = await fetchUserAttributes()); } catch { /* keep token values */ }
+    }
+    return { sub: u.userId, email, name: name || email?.split('@')[0] || 'Traveller' };
   } catch {
     return null;
   }
+}
+
+function coded(code) {
+  const err = new Error(code);
+  err.code = code;
+  return err;
 }
 
 export async function getToken() {
@@ -58,21 +71,41 @@ export async function login(email, password) {
   } catch {
     /* not signed in */
   }
-  const r = await signIn({ username: email.trim().toLowerCase(), password });
+  let r;
+  try {
+    r = await signIn({ username: email.trim().toLowerCase(), password });
+  } catch (e) {
+    if (e.name === 'UserNotFoundException') throw coded('not_registered');
+    if (e.name === 'NotAuthorizedException') throw coded('wrong_password');
+    throw e;
+  }
   if (!r.isSignedIn) throw new Error(`Login needs another step: ${r.nextStep?.signInStep}`);
   return currentUser();
 }
 
 export async function signup(name, email, password) {
-  const r = await signUp({ username: email.trim().toLowerCase(), password, options: { userAttributes: { email: email.trim().toLowerCase(), name } } });
+  let r;
+  try {
+    r = await signUp({ username: email.trim().toLowerCase(), password, options: { userAttributes: { email: email.trim().toLowerCase(), name } } });
+  } catch (e) {
+    if (e.name === 'UsernameExistsException') throw coded('already_registered');
+    throw e;
+  }
   if (!r.isSignUpComplete && r.nextStep?.signUpStep === 'CONFIRM_SIGN_UP') {
     throw new Error('Check your email for a confirmation code, then log in.');
   }
   return login(email, password);
 }
 
+// Returns 'already' when someone is still logged in (then there is no redirect).
 export async function loginGoogle() {
-  await signInWithRedirect({ provider: 'Google' });
+  try {
+    await signInWithRedirect({ provider: 'Google' });
+    return 'redirect';
+  } catch (e) {
+    if (e.name === 'UserAlreadyAuthenticatedException') return 'already';
+    throw e;
+  }
 }
 
 export async function logout() {
@@ -82,7 +115,10 @@ export async function logout() {
 export function onAuthChange(cb) {
   return Hub.listen('auth', ({ payload }) => {
     if (payload.event === 'signInWithRedirect') cb();
-    if (payload.event === 'signInWithRedirect_failure') cb('Google login failed. Please try again.');
+    if (payload.event === 'signInWithRedirect_failure') {
+      console.warn('Google login failed:', payload.data?.error || payload.data);
+      cb('Google login failed. Please try again.');
+    }
     if (payload.event === 'signedOut') cb();
   });
 }

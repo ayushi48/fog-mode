@@ -33,10 +33,10 @@ export default function AuthPage({ mode }) {
     setBusy(kind);
     setErr('');
     try {
-      await fn();
-      if (kind !== 'google') nav('/app');
+      const r = await fn();
+      if (kind !== 'google' || r === 'already') nav('/app');
     } catch (e) {
-      setErr(e.message || 'Something went wrong');
+      setErr(e.code ? { code: e.code } : e.message || 'Something went wrong');
     } finally {
       setBusy('');
     }
@@ -91,7 +91,15 @@ export default function AuthPage({ mode }) {
               <label className="label">Password</label>
               <input className="input" type="password" value={form.password} onChange={set('password')} placeholder="At least 8 characters, 1 number" minLength={8} required />
             </div>
-            {(err || authError) && <p className="rounded-lg bg-miss/10 p-2.5 text-sm text-red-300">{err || authError}</p>}
+            {err?.code && (
+              <div role="alert" className="rounded-lg border border-miss/30 bg-miss/10 p-3 text-sm text-red-300">
+                <b className="block">{t(`auth_${err.code}`)}</b>
+                {err.code === 'not_registered' && <Link to="/signup" className="mt-1 inline-block font-semibold underline">{t('auth_goSignup')}</Link>}
+                {err.code === 'already_registered' && <Link to="/login" className="mt-1 inline-block font-semibold underline">{t('auth_goLogin')}</Link>}
+                {err.code === 'wrong_password' && <span className="mt-1 block text-xs opacity-90">{t('auth_wrongHint')}</span>}
+              </div>
+            )}
+            {((err && !err.code) || authError) && <p className="rounded-lg bg-miss/10 p-2.5 text-sm text-red-300">{err && !err.code ? err : authError}</p>}
             <button disabled={!!busy} className="btn-primary w-full">{busy === 'email' ? 'Please wait…' : isSignup ? 'Sign up' : 'Log in'}</button>
           </form>
 

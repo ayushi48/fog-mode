@@ -48,7 +48,9 @@ export function AuthProvider({ children }) {
       return u;
     },
     async loginGoogle() {
-      return provider.loginGoogle();
+      const r = await provider.loginGoogle();
+      if (r === 'already') await refresh(); // still logged in: go straight to the app
+      return r;
     },
     async loginDemo() {
       const u = await provider.login(env.demoEmail, env.demoPassword);
@@ -61,7 +63,7 @@ export function AuthProvider({ children }) {
       setUser(null);
     },
     isDemo: user?.email?.toLowerCase() === env.demoEmail.toLowerCase(),
-  }), [user, loading, authError, api]);
+  }), [user, loading, authError, api, refresh]);
 
   return <AuthCtx.Provider value={value}>{children}</AuthCtx.Provider>;
 }

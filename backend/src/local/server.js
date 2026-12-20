@@ -35,7 +35,7 @@ app.post('/auth/signup', async (req, res) => {
   const name = String(req.body?.name || '').trim() || email.split('@')[0];
   if (!/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({ error: 'Please enter a valid email' });
   if (password.length < 8) return res.status(400).json({ error: 'Password needs at least 8 characters' });
-  if (await store.getUser(email)) return res.status(409).json({ error: 'An account with this email already exists' });
+  if (await store.getUser(email)) return res.status(409).json({ error: 'An account with this email already exists', code: 'already_registered' });
   const user = { sub: randomUUID(), email, name, password: hashPassword(password) };
   await store.putUser(user);
   res.json({ token: signToken(publicUser(user)), user: publicUser(user) });
@@ -44,8 +44,9 @@ app.post('/auth/signup', async (req, res) => {
 app.post('/auth/login', async (req, res) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
   const user = await store.getUser(email);
-  if (!user || !verifyPassword(String(req.body?.password || ''), user.password)) {
-    return res.status(401).json({ error: 'Wrong email or password' });
+  if (!user) return res.status(404).json({ error: 'No account with this email', code: 'not_registered' });
+  if (!verifyPassword(String(req.body?.password || ''), user.password)) {
+    return res.status(401).json({ error: 'Wrong password', code: 'wrong_password' });
   }
   res.json({ token: signToken(publicUser(user)), user: publicUser(user) });
 });

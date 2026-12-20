@@ -140,7 +140,8 @@ Resources:
       ClientName: fog-mode-web
       GenerateSecret: false
       ExplicitAuthFlows: [ALLOW_USER_SRP_AUTH, ALLOW_USER_PASSWORD_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
-      PreventUserExistenceErrors: ENABLED
+      # LEGACY so the login page can say "No account with this email, please sign up first".
+      PreventUserExistenceErrors: LEGACY
       SupportedIdentityProviders: !If [HasGoogle, [COGNITO, !Ref GoogleIdentityProvider], [COGNITO]]
       AllowedOAuthFlowsUserPoolClient: true
       AllowedOAuthFlows: [code]
