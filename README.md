@@ -464,6 +464,7 @@ fog-mode/
 
 ## 👥 Authors
 **Ayushi Kumari** and **Shubham Kumar**
+**[Ayushi Kumari](https://github.com/ayushi48)** and **[Shubham Kumar](https://github.com/shubham-kumar145)**
 
 <div align="center">
 
