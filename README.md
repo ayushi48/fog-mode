@@ -409,7 +409,7 @@ With no model set, the helper uses built-in rules, so the feature still works.
 <details>
 <summary><b>📡 8. Live data (optional)</b></summary>
 
-- **Fog forecast: on by default.** Checks read the real visibility forecast for the start and change stations from [Open-Meteo](https://open-meteo.com/) (free, no key, non-commercial use, about once every 30 min per trip). If it fails, the last or sample forecast is used. Set `LIVE_WEATHER=off` to turn it off.
+- **Fog forecast: on by default.** Checks read the real visibility forecast for the start and change stations from [Open-Meteo](https://open-meteo.com/) (free, no key, non-commercial use, about once every 30 min per trip). If it fails, the last forecast or a built-in estimate is used. Set `LIVE_WEATHER=off` to turn it off.
 - **Train delays: needs a key.** Sign up at [railradar.in](https://railradar.in/docs) and redeploy with:
   ```cmd
   sam deploy --parameter-overrides ... RailRadarApiKey=<your key>
