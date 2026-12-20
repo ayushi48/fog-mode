@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { KeyRound, Sparkles } from 'lucide-react';
+import { useLang } from '../lib/i18n.jsx';
 import { useAuth } from '../auth/AuthProvider.jsx';
 import { env } from '../lib/env.js';
 import { Logo, FogBackground } from '../components/Brand.jsx';
@@ -20,6 +21,7 @@ function GoogleIcon() {
 export default function AuthPage({ mode }) {
   const { user, login, signup, loginGoogle, loginDemo, googleAvailable, authError } = useAuth();
   const nav = useNavigate();
+  const { t } = useLang();
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [busy, setBusy] = useState('');
   const [err, setErr] = useState('');
@@ -98,7 +100,7 @@ export default function AuthPage({ mode }) {
             <Link to={isSignup ? '/login' : '/signup'} className="font-semibold text-lamp-300 hover:underline">{isSignup ? 'Log in' : 'Create an account'}</Link>
           </p>
         </div>
-        <p className="mt-4 text-center text-xs text-slate-500"><Link to="/" className="hover:text-white">← Back to home</Link></p>
+        <p className="mt-4 text-center text-xs text-slate-500"><Link to="/" className="hover:text-white">← Back to home</Link><span className="mx-2">·</span><Link to="/privacy" className="hover:text-white">{t('pv_link')}</Link></p>
       </motion.div>
     </div>
   );

@@ -106,7 +106,11 @@ export default function Landing() {
         <Aws />
         <Faq />
         <Cta />
-        <footer className="border-t border-white/10 py-8 text-center text-sm text-slate-500">{t('ld_footer')}</footer>
+        <footer className="border-t border-white/10 py-8 text-center text-sm text-slate-500">
+          {t('ld_footer')}
+          <span className="mx-2">·</span>
+          <Link to="/privacy" className="underline-offset-4 hover:text-lamp-300 hover:underline">{t('pv_link')}</Link>
+        </footer>
       </div>
     </MotionConfig>
   );

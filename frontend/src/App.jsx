@@ -6,6 +6,7 @@ import Dashboard from './pages/Dashboard.jsx';
 import NewTrip from './pages/NewTrip.jsx';
 import TripDetail from './pages/TripDetail.jsx';
 import SharePage from './pages/SharePage.jsx';
+import Privacy from './pages/Privacy.jsx';
 import AppShell, { ProtectedRoute } from './components/AppShell.jsx';
 import { CornerToggles } from './components/Brand.jsx';
 
@@ -42,6 +43,7 @@ export default function App() {
       <Route path="/login" element={<AuthPage mode="login" />} />
       <Route path="/signup" element={<AuthPage mode="signup" />} />
       <Route path="/share/:shareId" element={<SharePage />} />
+      <Route path="/privacy" element={<Privacy />} />
       <Route path="/app" element={inApp(<Dashboard />)} />
       <Route path="/app/new" element={inApp(<NewTrip />)} />
       <Route path="/app/trips/:id" element={inApp(<TripDetail />)} />

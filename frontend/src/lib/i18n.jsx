@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { LANDING } from './landingText.js';
+import { PRIVACY } from './privacyText.js';
 
 const STR = {
   en: {
@@ -371,6 +372,8 @@ const STR = {
 };
 Object.assign(STR.en, LANDING.en);
 Object.assign(STR.hi, LANDING.hi);
+Object.assign(STR.en, { pv_link: PRIVACY.en.pv_link });
+Object.assign(STR.hi, { pv_link: PRIVACY.hi.pv_link });
 
 // Explanations for the risk engine's reasons
 const REASONS = {
