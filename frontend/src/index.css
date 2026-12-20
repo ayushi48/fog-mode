@@ -7,18 +7,23 @@
    Values are "R G B" so Tailwind can add opacity (bg-night-800/70). */
 :root {
   color-scheme: light;
-  --night-950: 247 243 235;   /* page: warm winter-morning cream */
+  /* Light: a clear winter morning. Cool blue-white page, pure white cards,
+     slate text, amber only as the accent. */
+  --night-950: 243 246 251;   /* page */
   --night-900: 255 255 255;   /* inputs, inner boxes */
-  --night-800: 255 253 249;   /* cards */
-  --night-700: 239 233 222;
-  --night-600: 221 212 196;
-  --fg: 28 25 23;             /* "white" in dark mode = main ink in light mode */
-  --slate-50: 12 10 9;   --slate-100: 28 25 23;  --slate-200: 41 37 36;  --slate-300: 68 64 60;
-  --slate-400: 87 83 78; --slate-500: 120 113 108; --slate-600: 168 162 158; --slate-700: 214 211 209;
-  --slate-800: 231 229 228; --slate-900: 245 245 244;
-  --hill-a: 214 205 190; --hill-b: 199 189 172; --house: 176 164 146;
-  --fog: 120 113 108;
-  --page-glow: radial-gradient(1100px 600px at 75% -10%, rgba(255,200,87,.28), transparent 60%), radial-gradient(900px 500px at 0% 0%, rgba(251,146,60,.12), transparent 60%);
+  --night-800: 255 255 255;   /* cards */
+  --night-700: 234 239 246;
+  --night-600: 214 222 234;
+  --fg: 15 23 42;             /* "white" in dark mode = main ink in light mode */
+  --slate-50: 2 6 23;    --slate-100: 15 23 42;  --slate-200: 30 41 59;  --slate-300: 51 65 85;
+  --slate-400: 71 85 105; --slate-500: 100 116 139; --slate-600: 148 163 184; --slate-700: 203 213 225;
+  --slate-800: 226 232 240; --slate-900: 241 245 249;
+  --hill-a: 214 224 238; --hill-b: 196 209 226; --house: 170 184 204;
+  --fog: 130 160 205;
+  --page-glow:
+    radial-gradient(900px 520px at 85% -8%, rgba(255,200,87,.22), transparent 60%),
+    radial-gradient(1000px 600px at 5% -10%, rgba(125,170,235,.22), transparent 62%),
+    linear-gradient(180deg, #eef4fc 0%, #f3f6fb 40%, #f6f8fb 100%);
 }
 /* .force-dark keeps a box dark in both themes (departure board, WhatsApp mock). */
 html.dark, .force-dark {
@@ -34,16 +39,21 @@ html.dark, .force-dark {
 }
 body { background-image: var(--page-glow); background-attachment: fixed; transition: background-color .3s, color .3s; }
 
-/* Light theme: make bright accent text dark enough to read on cream/white. */
-html:not(.dark) .text-lamp-300, html:not(.dark) .text-lamp-400 { color: #b45309; }
-html:not(.dark) .text-lamp-500 { color: #92400e; }
+/* Light theme: accents dark enough to read on white, cards with crisp edges. */
+html:not(.dark) .text-lamp-300, html:not(.dark) .text-lamp-400 { color: #c2620a; }
+html:not(.dark) .text-lamp-500 { color: #9a3412; }
 html:not(.dark) .text-green-300, html:not(.dark) .text-emerald-200 { color: #15803d; }
 html:not(.dark) .text-amber-300 { color: #b45309; }
 html:not(.dark) .text-red-300, html:not(.dark) .text-red-200 { color: #b91c1c; }
 html:not(.dark) .text-sky-300 { color: #0369a1; }
 html:not(.dark) .from-lamp-300 { --tw-gradient-from: #f59e0b var(--tw-gradient-from-position); --tw-gradient-to: rgb(245 158 11 / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
-html:not(.dark) .to-lamp-500 { --tw-gradient-to: #c2410c var(--tw-gradient-to-position); }
-html:not(.dark) .card { box-shadow: 0 1px 2px rgba(120,90,40,.06), 0 12px 32px -12px rgba(120,90,40,.18); }
+html:not(.dark) .to-lamp-500 { --tw-gradient-to: #ea580c var(--tw-gradient-to-position); }
+html:not(.dark) .card { border-color: rgb(226 232 240); box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 10px 30px -12px rgba(30,58,110,.14); }
+html:not(.dark) .btn-primary { background: linear-gradient(180deg, #ffd166, #fbbf24); box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 6px 16px -6px rgba(217,119,6,.55); }
+html:not(.dark) .btn-primary:hover { background: linear-gradient(180deg, #ffd980, #f59e0b); }
+html:not(.dark) .btn-ghost { background: rgba(255,255,255,.8); border-color: rgb(203 213 225); }
+html:not(.dark) .btn-ghost:hover { background: #fff; border-color: rgb(148 163 184); }
+html:not(.dark) .input { border-color: rgb(203 213 225); }
 html:not(.dark) .star { display: none; }
 .force-dark { color: rgb(var(--slate-100)); }
 html .force-dark .text-lamp-300 { color: #ffd98a; }
