@@ -100,6 +100,9 @@ export async function signup(name, email, password) {
 // Returns 'already' when someone is still logged in (then there is no redirect).
 export async function loginGoogle() {
   try {
+    // Google sends people back to the home page; this note tells the app to
+    // open the dashboard once the login has finished (see AfterLogin in App.jsx).
+    try { sessionStorage.setItem('fm-after-login', '/app'); } catch { /* ignore */ }
     await signInWithRedirect({ provider: 'Google' });
     return 'redirect';
   } catch (e) {
@@ -117,6 +120,7 @@ export function onAuthChange(cb) {
     if (payload.event === 'signInWithRedirect') cb();
     if (payload.event === 'signInWithRedirect_failure') {
       console.warn('Google login failed:', payload.data?.error || payload.data);
+      try { sessionStorage.removeItem('fm-after-login'); } catch { /* ignore */ }
       cb('Google login failed. Please try again.');
     }
     if (payload.event === 'signedOut') cb();

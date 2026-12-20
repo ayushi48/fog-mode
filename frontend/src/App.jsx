@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Route, Routes, Link, useLocation } from 'react-router-dom';
+import { Route, Routes, Link, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from './auth/AuthProvider.jsx';
 import Landing from './pages/Landing.jsx';
 import AuthPage from './pages/AuthPage.jsx';
 import Dashboard from './pages/Dashboard.jsx';
@@ -24,6 +25,22 @@ function Corner() {
   return <CornerToggles />;
 }
 
+// After "Continue with Google", Google brings the person back to the home page.
+// As soon as they are logged in, open their dashboard (My trips).
+function AfterLogin() {
+  const { user } = useAuth();
+  const nav = useNavigate();
+  const { pathname } = useLocation();
+  useEffect(() => {
+    let target = null;
+    try { target = sessionStorage.getItem('fm-after-login'); } catch { /* ignore */ }
+    if (!user || !target) return;
+    try { sessionStorage.removeItem('fm-after-login'); } catch { /* ignore */ }
+    if (!pathname.startsWith('/app')) nav(target, { replace: true });
+  }, [user, pathname, nav]);
+  return null;
+}
+
 // Every new page opens at the top (not where the last page was scrolled to).
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -38,6 +55,7 @@ export default function App() {
     <>
     <ScrollToTop />
     <Corner />
+    <AfterLogin />
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/login" element={<AuthPage mode="login" />} />
