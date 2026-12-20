@@ -1,0 +1,31 @@
+{
+  "name": "fog-mode-backend",
+  "version": "1.0.0",
+  "description": "Fog Mode backend: risk engine, alerts and AWS Lambda handlers",
+  "type": "module",
+  "private": true,
+  "files": [
+    "src",
+    "scripts"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env src/local/server.js",
+    "dev:watch": "node --env-file-if-exists=.env --watch-path=src src/local/server.js",
+    "start": "node src/local/server.js",
+    "test": "node --test test/*.test.js",
+    "seed:aws-demo": "node scripts/seed-aws-demo.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.700.0",
+    "@aws-sdk/client-cognito-identity-provider": "^3.700.0",
+    "@aws-sdk/client-dynamodb": "^3.700.0",
+    "@aws-sdk/client-sns": "^3.700.0",
+    "@aws-sdk/lib-dynamodb": "^3.700.0"
+  },
+  "devDependencies": {
+    "express": "^4.21.2"
+  }
+}

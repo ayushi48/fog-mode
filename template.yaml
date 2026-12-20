@@ -1,0 +1,272 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Fog Mode - warns you when a late train puts your connection at risk.
+  EventBridge -> Lambda -> DynamoDB -> SNS, with API Gateway + Cognito (Google login).
+
+Parameters:
+  CognitoDomainPrefix:
+    Type: String
+    Description: Unique prefix for the Cognito login domain (lowercase letters, numbers, hyphens). Example fogmode-shubham
+  AppUrl:
+    Type: String
+    Default: http://localhost:5173/
+    Description: Your frontend URL with a trailing slash (update after Amplify deploy, e.g. https://main.xxxx.amplifyapp.com/)
+  GoogleClientId:
+    Type: String
+    Default: ''
+    Description: Google OAuth client ID (leave empty to skip Google login)
+  GoogleClientSecret:
+    Type: String
+    Default: ''
+    NoEcho: true
+  DemoEmail:
+    Type: String
+    Default: demo@fogmode.app
+  CheckRate:
+    Type: String
+    Default: rate(2 minutes)
+    Description: How often EventBridge runs the checker
+  BedrockModelId:
+    Type: String
+    Default: ''
+    Description: Optional Amazon Bedrock model or inference profile ID for the AI helper (empty = rule-based answers)
+  RailRadarApiKey:
+    Type: String
+    Default: ''
+    NoEcho: true
+    Description: Optional railradar.in API key for real train delays (empty = sample feed). Free plan = 500 requests a month.
+
+Conditions:
+  HasGoogle: !Not [!Equals [!Ref GoogleClientId, '']]
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Architectures: [arm64]
+    MemorySize: 256
+    Timeout: 20
+    CodeUri: backend/
+    Environment:
+      Variables:
+        STORE: dynamo
+        NOTIFIER: sns
+        TABLE_NAME: !Ref TripsTable
+        TOPIC_ARN: !Ref AlertsTopic
+        DEMO_EMAIL: !Ref DemoEmail
+        BEDROCK_MODEL_ID: !Ref BedrockModelId
+        RAILRADAR_API_KEY: !Ref RailRadarApiKey
+
+Resources:
+  # ---------- Data ----------
+  TripsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: pk, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+
+  AlertsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: Fog Mode
+
+  # ---------- Auth (Cognito) ----------
+  PreSignUpFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/handlers/preSignUp.handler
+      Timeout: 5
+
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: fog-mode-users
+      UsernameAttributes: [email]
+      AutoVerifiedAttributes: [email]
+      Schema:
+        - { Name: email, AttributeDataType: String, Required: true, Mutable: true }
+        - { Name: name, AttributeDataType: String, Required: false, Mutable: true }
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: true
+          RequireNumbers: true
+          RequireUppercase: false
+          RequireSymbols: false
+      LambdaConfig:
+        PreSignUp: !GetAtt PreSignUpFunction.Arn
+
+  PreSignUpPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref PreSignUpFunction
+      Principal: cognito-idp.amazonaws.com
+      SourceArn: !GetAtt UserPool.Arn
+
+  UserPoolDomain:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties:
+      Domain: !Ref CognitoDomainPrefix
+      UserPoolId: !Ref UserPool
+
+  GoogleIdentityProvider:
+    Type: AWS::Cognito::UserPoolIdentityProvider
+    Condition: HasGoogle
+    Properties:
+      UserPoolId: !Ref UserPool
+      ProviderName: Google
+      ProviderType: Google
+      ProviderDetails:
+        client_id: !Ref GoogleClientId
+        client_secret: !Ref GoogleClientSecret
+        authorize_scopes: openid email profile
+      AttributeMapping:
+        email: email
+        name: name
+
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref UserPool
+      ClientName: fog-mode-web
+      GenerateSecret: false
+      ExplicitAuthFlows: [ALLOW_USER_SRP_AUTH, ALLOW_USER_PASSWORD_AUTH, ALLOW_REFRESH_TOKEN_AUTH]
+      PreventUserExistenceErrors: ENABLED
+      SupportedIdentityProviders: !If [HasGoogle, [COGNITO, !Ref GoogleIdentityProvider], [COGNITO]]
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [code]
+      AllowedOAuthScopes: [openid, email, profile]
+      CallbackURLs: [!Ref AppUrl, http://localhost:5173/]
+      LogoutURLs: [!Ref AppUrl, http://localhost:5173/]
+
+  # ---------- API ----------
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: ['*']
+        AllowHeaders: [authorization, content-type]
+        AllowMethods: [GET, POST, DELETE, OPTIONS]
+      Auth:
+        DefaultAuthorizer: CognitoJwt
+        Authorizers:
+          CognitoJwt:
+            IdentitySource: $request.header.Authorization
+            JwtConfiguration:
+              issuer: !Sub https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}
+              audience: [!Ref UserPoolClient]
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/handlers/api.handler
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref TripsTable }
+        - Statement:
+            - Effect: Allow
+              Action: [sns:Publish, sns:Subscribe, sns:ListSubscriptionsByTopic]
+              Resource: !Ref AlertsTopic
+            - Effect: Allow
+              Action: sns:Publish
+              Resource: '*'
+            - Effect: Allow
+              Action: [bedrock:InvokeModel, bedrock:InvokeModelWithResponseStream]
+              Resource: '*'
+      Events:
+        Proxy:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: '/{proxy+}'
+            Method: ANY
+        # Browsers send an OPTIONS "preflight" (with no login token) before each call.
+        # Without this route, ANY above catches it and the login check answers 401, so CORS fails.
+        Preflight:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: '/{proxy+}'
+            Method: OPTIONS
+            Auth:
+              Authorizer: NONE
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /health
+            Method: GET
+            Auth:
+              Authorizer: NONE
+        Stations:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /stations
+            Method: GET
+            Auth:
+              Authorizer: NONE
+        Trains:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /trains
+            Method: GET
+            Auth:
+              Authorizer: NONE
+        Share:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: '/share/{shareId}'
+            Method: GET
+            Auth:
+              Authorizer: NONE
+
+  # ---------- The checker (EventBridge -> Lambda -> SNS) ----------
+  CheckerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/handlers/checker.handler
+      Timeout: 60
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref TripsTable }
+        - Statement:
+            - Effect: Allow
+              Action: sns:Publish
+              Resource: '*'
+      Events:
+        EveryFewMinutes:
+          Type: Schedule
+          Properties:
+            Schedule: !Ref CheckRate
+            Description: Fog Mode connection checker
+
+Outputs:
+  ApiUrl:
+    Description: VITE_API_URL
+    Value: !Sub https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com
+  UserPoolId:
+    Description: VITE_COGNITO_USER_POOL_ID
+    Value: !Ref UserPool
+  UserPoolClientId:
+    Description: VITE_COGNITO_CLIENT_ID
+    Value: !Ref UserPoolClient
+  CognitoDomain:
+    Description: VITE_COGNITO_DOMAIN
+    Value: !Sub ${CognitoDomainPrefix}.auth.${AWS::Region}.amazoncognito.com
+  GoogleRedirectUri:
+    Description: Add this as an Authorized redirect URI in Google Cloud Console
+    Value: !Sub https://${CognitoDomainPrefix}.auth.${AWS::Region}.amazoncognito.com/oauth2/idpresponse
+  TopicArn:
+    Value: !Ref AlertsTopic
+  TableName:
+    Value: !Ref TripsTable

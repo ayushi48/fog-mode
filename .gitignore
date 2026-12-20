@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.aws-sam/
+.local-data/
+.env
+.env.local
+.env.production
+samconfig.toml
+*.log
+.DS_Store
