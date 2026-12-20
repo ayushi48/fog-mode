@@ -39,7 +39,6 @@ add('GET', '/share/:shareId', async ({ params }) => {
 }, { isPublic: true });
 
 // ---- Signed in ----
-// Real trains between two stations (RailRadar). Signed in only, because it uses the small free quota.
 add('GET', '/trains/live', async ({ query }) => realTrainsBetween(query.from, query.to, query.date));
 add('GET', '/me', async ({ user }) => ({ user: { ...user, isDemo: isDemoUser(user) } }));
 
