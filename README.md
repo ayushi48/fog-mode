@@ -20,7 +20,9 @@ Fog Mode is for people taking two trains home in winter fog. Enter both legs of 
 
 Built for **WeMakeDevs × AWS Winter Hacks 2026** (Fog Mode idea) by **Ayushi Kumari** and **Shubham Kumar**.
 
-**🔗 Live app:** https://main.dvf9ekhu670u4.amplifyapp.com (click **"Log in as demo"**)
+**🔗 Live app:** https://main.dvf9ekhu670u4.amplifyapp.com (click **"Log in as demo"**, or sign in with Google)
+
+**🎬 Demo video (under 3 min):** _YouTube link coming soon_
 
 ---
 
@@ -74,6 +76,7 @@ They want one simple answer: **"Will I make my connection, and what do I do if n
 - 🌫️ **Real fog forecast** (Open-Meteo) and **real train delays** (RailRadar) for real train numbers.
 - 🎮 **Fog Simulator** to show the alert logic: fog builds up, updates drop, platform changes.
 - 🇮🇳 **Hindi and English**, a WhatsApp share and a public live link for family.
+- 🔐 **Sign in with email or Google** (Amazon Cognito), light and dark theme, and a privacy page.
 
 ### 🧩 The hard part
 > 💡 *"Deciding when to send an alert when train updates are patchy and the time it takes to change platforms varies."*
@@ -95,7 +98,7 @@ Everything runs on AWS in one Region (`ap-southeast-2`), deployed with **AWS SAM
 | 🗄️ **Amazon DynamoDB** | Trips, alerts, decision timeline, share links (with TTL so old trips clean themselves up) |
 | 📣 **Amazon SNS** | Email and SMS alerts to the traveller and their family |
 | 🚪 **Amazon API Gateway** (HTTP API) | Public routes + routes protected by a Cognito JWT authorizer |
-| 🔐 **Amazon Cognito** | Sign up, log in, demo account |
+| 🔐 **Amazon Cognito** | Sign up, log in with email or **Google**, demo account |
 | 🌐 **AWS Amplify Hosting** | Hosts the React website |
 | 📜 **AWS SAM / CloudFormation** | The whole backend is one template (`template.yaml`) |
 | 🧠 **Amazon Bedrock** *(optional, off in the live app)* | The AI helper can use a Bedrock model; without one it uses built-in rules |
@@ -168,8 +171,10 @@ We used **Claude Code** (Anthropic) as a coding assistant for code, tests, UI wo
 | 💬 Share | One-tap WhatsApp message and "Copy live link" |
 | 🤖 AI helper | "What should I do?" with rule-based answers; **Amazon Bedrock** can be switched on |
 | 🇮🇳 Hindi | The app and alerts in Hindi or English |
-| 🌌 Landing page | Animated fog, moving train, live status demo, scroll animations |
-| 🔐 Auth | Sign up / log in (Amazon Cognito), one-click **demo login**; Google login ready to switch on |
+| 🌌 Landing page | Animated fog, moving train, live status demo, **live "Fog right now" strip** (real visibility at 8 busy stations from Open-Meteo), **animated AWS diagram** (EventBridge → Lambda → DynamoDB → SNS → phone) |
+| 🌗 Light / dark theme | Light by default, one-click switch on every page, remembered for next time |
+| 🔐 Auth | Sign up / log in with email or **Continue with Google** (Amazon Cognito), one-click **demo login**, clear messages for "not registered", "wrong password" and "already registered"; after login you go straight to **My trips** |
+| 🛡️ Privacy page | What we store, why, and that trips delete themselves 2 days after the trip |
 
 ---
 
@@ -445,7 +450,7 @@ fog-mode/
 │  ├─ src/local/server.js      local Express server (runs checker every 30 s)
 │  └─ test/                    unit tests (risk, alerts, live data)
 └─ frontend/               React + Vite + Tailwind + Framer Motion
-   └─ src/pages/           Landing, Login/Signup, Dashboard, NewTrip, TripDetail, SharePage
+   └─ src/pages/           Landing, Login/Signup, Dashboard, NewTrip, TripDetail, SharePage, Privacy
 ```
 
 ---
@@ -453,7 +458,7 @@ fog-mode/
 <a id="credits"></a>
 
 ## 🙏 Credits and licences
-- 🌫️ **[Open-Meteo](https://open-meteo.com/)**: weather forecast and geocoding API, data under **CC BY 4.0** (free for non-commercial use). Credited in the app's Fog card.
+- 🌫️ **[Open-Meteo](https://open-meteo.com/)**: weather forecast, current visibility and geocoding API, data under **CC BY 4.0** (free for non-commercial use). Credited in the app's Fog card and the landing page's live fog strip.
 - 🚆 **[RailRadar](https://railradar.in/)**: live train running status and trains between stations (free developer plan).
 - 📚 Open-source libraries: React, Vite, Tailwind CSS, Framer Motion, React Router, lucide-react, Express, AWS SDK for JavaScript v3, amazon-cognito-identity-js (see `package.json` files).
 
