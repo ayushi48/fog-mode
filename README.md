@@ -123,7 +123,7 @@ We used **Claude Code** (Anthropic) as a coding assistant for code, tests, UI wo
 > [!NOTE]
 > The demo account is shared. Each demo login makes 3 fresh trips and removes the old ones, so an old trip link may stop working. Sign up for your own account to keep your trips.
 >
-> Demo trips use **sample train data**, so the story is the same every time.
+> Demo trips use a **practice feed** so the story is the same every time and you can drive it with the Fog Simulator. Trips with real train numbers use **live RailRadar data**.
 
 ---
 
@@ -138,7 +138,7 @@ We used **Claude Code** (Anthropic) as a coding assistant for code, tests, UI wo
 | 🚆 Trip form | Both legs: real trains between two stations (RailRadar) or type your own; Train 2's date fills itself in |
 | 🚶 Transfer time picker | Auto (platform numbers) · Same platform 2 min · Bridge 8 min · Luggage / elderly 15 min |
 | 🚦 Live status card | 🟢 Safe / 🟡 At risk / 🔴 Likely miss + "You'll have 4 min to change. You need 8." |
-| ➡️ Next train suggestion | Next trains from the change station, with time and platform (from the sample timetable) |
+| ➡️ Next train suggestion | Next trains from the change station, with time and platform |
 | 🔔 Alerts | In-app + email/SMS via **Amazon SNS**, in the language chosen for the trip |
 | 📋 My trips | All your trips, unread alerts, delete a trip, and **made / missed** once it is over |
 
@@ -295,10 +295,10 @@ Fog Mode uses two outside APIs for two different jobs.
 | **In Fog Mode** | Powers the Fog risk card with a real forecast | Delay and platform for Safe / At risk / Likely miss; train list in the trip form |
 | **Sign-up** | No key, free for non-commercial use | Needs an API key (free plan: 500 requests a month) |
 
-If an API fails or does not know a train, Fog Mode falls back to **sample data**, so the app keeps working.
+If an API fails or does not know a train, Fog Mode keeps working: old or missing updates add safety time, and it never says Safe on stale data.
 
-> [!IMPORTANT]
-> Demo trips and the next-train suggestions use a **made-up sample timetable**, not live Indian Railways data. RailRadar is used only for real train numbers that a traveller enters or picks.
+> [!NOTE]
+> **Live train data:** real train numbers you type or pick with "Find real trains" get live delays and platforms from RailRadar. The demo account's trips use a practice feed on purpose, so judges can try the Fog Simulator.
 
 ---
 
@@ -415,7 +415,7 @@ With no model set, the helper uses built-in rules, so the feature still works.
   sam deploy --parameter-overrides ... RailRadarApiKey=<your key>
   ```
   For local mode: put `RAILRADAR_API_KEY=<your key>` in `backend/.env` (ignored by Git, never sent to AWS). `npm run dev` reads it.
-  Only real train numbers you type or pick use it (demo trips and the sample timetable stay on sample data). Each train is asked about at most every 15 min, and only while it is running.
+  Real train numbers you type or pick use it (demo trips stay on the practice feed for the Fog Simulator). Each train is asked about at most every 15 min, and only while it is running.
 
 </details>
 
@@ -435,7 +435,7 @@ fog-mode/
 │  ├─ src/lib/riskEngine.js    ⭐ status math (trend, freshness, transfer)
 │  ├─ src/lib/alertPolicy.js   ⭐ when to alert
 │  ├─ src/lib/live.js          Open-Meteo fog forecast + RailRadar delays
-│  ├─ src/lib/feed.js          sample feed + Fog Simulator
+│  ├─ src/lib/feed.js          practice feed for demo trips + Fog Simulator
 │  ├─ src/lib/messages.js      alert text (English + Hindi)
 │  ├─ src/lib/tripService.js   create / check / deliver alerts / demo trips
 │  ├─ src/http/routes.js       one router for Lambda and the local server
