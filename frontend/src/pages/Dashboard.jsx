@@ -7,7 +7,7 @@ import { useLang } from '../lib/i18n.jsx';
 import { fmtDay, fmtTime } from '../lib/format.js';
 import { StatusBadge, LEVEL_STYLE } from '../components/Status.jsx';
 import { stn } from '../components/TripPanels.jsx';
-import { Tilt, flipIn } from '../components/fx.jsx';
+import { Tilt } from '../components/fx.jsx';
 import TrainScene from '../components/landing/TrainScene.jsx';
 
 const LINE = { SAFE: '#22c55e', AT_RISK: '#f59e0b', LIKELY_MISS: '#ef4444' };
@@ -133,7 +133,7 @@ export default function Dashboard() {
           const live = trip.status === 'active';
           const urgent = live && trip.eval && trip.eval.level !== 'SAFE';
           return (
-            <Tilt key={trip.id} max={6} {...flipIn(i)} className={`rounded-2xl ${urgent ? 'glow-border' : ''}`}>
+            <Tilt key={trip.id} max={6} className={`rounded-2xl ${urgent ? 'glow-border' : ''}`}>
               <Link to={`/app/trips/${trip.id}`} className={`card block h-full bg-gradient-to-br ${live ? `${s.bg} to-night-800/80 ring-1 ${s.ring}` : 'opacity-70'} transition hover:border-white/20`}>
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
