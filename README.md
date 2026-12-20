@@ -13,7 +13,7 @@
 ![Node.js](https://img.shields.io/badge/Node.js-22-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-17_passing-22c55e?style=flat-square)
 ![Languages](https://img.shields.io/badge/UI-English_%7C_Hindi-f97316?style=flat-square)
-
+ 
 </div>
 
 Fog Mode is for people taking two trains home in winter fog. Enter both legs of the trip. Fog Mode watches the live delay, warns you early if your connection is at risk, and shows the next train you can take.
