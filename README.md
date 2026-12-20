@@ -474,6 +474,11 @@ fog-mode/
 ## 👥 Authors
 **[Ayushi Kumari](https://github.com/ayushi48)** and **[Shubham Kumar](https://github.com/shubham-kumar145)**
 
+| | Member | Role |
+|---|---|---|
+| 👩‍💻 | **[Ayushi Kumari](https://github.com/ayushi48)** (team lead) | Product design, the alert logic (the "hard part"), AWS SAM backend, trip form, trip page, landing page |
+| 👨‍💻 | **[Shubham Kumar](https://github.com/shubham-kumar145)** | AWS deploys, alerts (SNS, email/SMS), Cognito + Google login, live fog data, Hindi, dashboard, demo video |
+
 <div align="center">
 
 Built for **WeMakeDevs × AWS Winter Hacks 2026** (Fog Mode idea)
