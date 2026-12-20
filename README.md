@@ -463,7 +463,6 @@ fog-mode/
 - 📚 Open-source libraries: React, Vite, Tailwind CSS, Framer Motion, React Router, lucide-react, Express, AWS SDK for JavaScript v3, amazon-cognito-identity-js (see `package.json` files).
 
 ## 👥 Authors
-**Ayushi Kumari** and **Shubham Kumar**
 **[Ayushi Kumari](https://github.com/ayushi48)** and **[Shubham Kumar](https://github.com/shubham-kumar145)**
 
 <div align="center">
