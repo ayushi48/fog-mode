@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { LogOut, Plus, Train } from 'lucide-react';
 import { useAuth } from '../auth/AuthProvider.jsx';
 import { useLang } from '../lib/i18n.jsx';
-import { Logo, LangToggle, FogBackground } from './Brand.jsx';
+import { Logo, LangToggle, ThemeToggle, FogBackground } from './Brand.jsx';
 import { CursorLight, Stars } from './fx.jsx';
 
 export function ProtectedRoute({ children }) {
@@ -37,6 +37,7 @@ export default function AppShell({ children }) {
           </div>
           <div className="flex items-center gap-2">
             {isDemo && <span className="chip hidden bg-lamp-400/15 text-lamp-300 md:inline-flex">{t('demoAccount')}</span>}
+            <ThemeToggle />
             <LangToggle />
             <Link to="/app/new" className="btn-primary group hidden shadow-[0_0_24px_-6px_rgba(255,200,87,.7)] sm:inline-flex"><Plus size={16} className="transition group-hover:rotate-90" /> {t('newTrip')}</Link>
             <span className="hidden text-sm text-slate-400 lg:block">{user?.name}</span>

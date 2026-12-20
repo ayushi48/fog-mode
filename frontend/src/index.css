@@ -2,6 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------- Themes ----------
+   Light is the default. html.dark switches to the night look.
+   Values are "R G B" so Tailwind can add opacity (bg-night-800/70). */
+:root {
+  color-scheme: light;
+  --night-950: 247 243 235;   /* page: warm winter-morning cream */
+  --night-900: 255 255 255;   /* inputs, inner boxes */
+  --night-800: 255 253 249;   /* cards */
+  --night-700: 239 233 222;
+  --night-600: 221 212 196;
+  --fg: 28 25 23;             /* "white" in dark mode = main ink in light mode */
+  --slate-50: 12 10 9;   --slate-100: 28 25 23;  --slate-200: 41 37 36;  --slate-300: 68 64 60;
+  --slate-400: 87 83 78; --slate-500: 120 113 108; --slate-600: 168 162 158; --slate-700: 214 211 209;
+  --slate-800: 231 229 228; --slate-900: 245 245 244;
+  --hill-a: 214 205 190; --hill-b: 199 189 172; --house: 176 164 146;
+  --fog: 120 113 108;
+  --page-glow: radial-gradient(1100px 600px at 75% -10%, rgba(255,200,87,.28), transparent 60%), radial-gradient(900px 500px at 0% 0%, rgba(251,146,60,.12), transparent 60%);
+}
+/* .force-dark keeps a box dark in both themes (departure board, WhatsApp mock). */
+html.dark, .force-dark {
+  color-scheme: dark;
+  --night-950: 6 10 20; --night-900: 11 18 32; --night-800: 17 26 46; --night-700: 26 37 64; --night-600: 38 52 90;
+  --fg: 255 255 255;
+  --slate-50: 248 250 252; --slate-100: 241 245 249; --slate-200: 226 232 240; --slate-300: 203 213 225;
+  --slate-400: 148 163 184; --slate-500: 100 116 139; --slate-600: 71 85 105; --slate-700: 51 65 85;
+  --slate-800: 30 41 59; --slate-900: 15 23 42;
+  --hill-a: 15 24 48; --hill-b: 11 19 36; --house: 17 26 46;
+  --fog: 203 213 225;
+  --page-glow: none;
+}
+body { background-image: var(--page-glow); background-attachment: fixed; transition: background-color .3s, color .3s; }
+
+/* Light theme: make bright accent text dark enough to read on cream/white. */
+html:not(.dark) .text-lamp-300, html:not(.dark) .text-lamp-400 { color: #b45309; }
+html:not(.dark) .text-lamp-500 { color: #92400e; }
+html:not(.dark) .text-green-300, html:not(.dark) .text-emerald-200 { color: #15803d; }
+html:not(.dark) .text-amber-300 { color: #b45309; }
+html:not(.dark) .text-red-300, html:not(.dark) .text-red-200 { color: #b91c1c; }
+html:not(.dark) .text-sky-300 { color: #0369a1; }
+html:not(.dark) .from-lamp-300 { --tw-gradient-from: #f59e0b var(--tw-gradient-from-position); --tw-gradient-to: rgb(245 158 11 / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+html:not(.dark) .to-lamp-500 { --tw-gradient-to: #c2410c var(--tw-gradient-to-position); }
+html:not(.dark) .card { box-shadow: 0 1px 2px rgba(120,90,40,.06), 0 12px 32px -12px rgba(120,90,40,.18); }
+html:not(.dark) .star { display: none; }
+.force-dark { color: rgb(var(--slate-100)); }
+html .force-dark .text-lamp-300 { color: #ffd98a; }
+html .force-dark .text-lamp-400 { color: #ffc857; }
+html .force-dark .text-green-300 { color: #86efac; }
+html .force-dark .text-emerald-200 { color: #a7f3d0; }
+html .force-dark .text-amber-300 { color: #fcd34d; }
+html .force-dark .text-red-300 { color: #fca5a5; }
+html .force-dark .text-sky-300 { color: #7dd3fc; }
+
 html { scroll-behavior: smooth; }
 body { font-family: Inter, 'Noto Sans Devanagari', system-ui, sans-serif; }
 .lang-hi body, .lang-hi { font-family: 'Noto Sans Devanagari', Inter, sans-serif; }
@@ -10,7 +62,7 @@ body { font-family: Inter, 'Noto Sans Devanagari', system-ui, sans-serif; }
 @layer components {
   .card { @apply rounded-2xl border border-white/10 bg-night-800/70 backdrop-blur p-5; }
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:cursor-not-allowed; }
-  .btn-primary { @apply btn bg-lamp-400 text-night-950 hover:bg-lamp-300; }
+  .btn-primary { @apply btn bg-lamp-400 text-ink hover:bg-lamp-300; }
   .btn-ghost { @apply btn border border-white/15 text-slate-100 hover:bg-white/5; }
   .btn-danger { @apply btn border border-miss/40 text-red-300 hover:bg-miss/10; }
   .input { @apply w-full rounded-xl border border-white/10 bg-night-900 px-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-lamp-400/70 focus:ring-2 focus:ring-lamp-400/20; }
@@ -22,9 +74,9 @@ body { font-family: Inter, 'Noto Sans Devanagari', system-ui, sans-serif; }
 .fog-layer {
   position: absolute; inset: -20% -50%;
   background:
-    radial-gradient(40% 30% at 20% 60%, rgba(203,213,225,.18), transparent 70%),
-    radial-gradient(35% 25% at 70% 40%, rgba(226,232,240,.14), transparent 70%),
-    radial-gradient(30% 22% at 45% 80%, rgba(148,163,184,.16), transparent 70%);
+    radial-gradient(40% 30% at 20% 60%, rgb(var(--fog) / .18), transparent 70%),
+    radial-gradient(35% 25% at 70% 40%, rgb(var(--fog) / .14), transparent 70%),
+    radial-gradient(30% 22% at 45% 80%, rgb(var(--fog) / .16), transparent 70%);
   filter: blur(30px);
   pointer-events: none;
 }
@@ -51,6 +103,7 @@ input[type="range"] { accent-color: #ffc857; }
   -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: shine 6s ease-in-out infinite;
 }
+html:not(.dark) .shine-text { background-image: linear-gradient(110deg, #1c1917 35%, #d97706 48%, #f59e0b 50%, #d97706 52%, #1c1917 65%); }
 
 /* A border light that runs around a card */
 @keyframes spinSlow { to { transform: rotate(360deg); } }

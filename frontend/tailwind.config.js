@@ -1,6 +1,9 @@
 /** @type {import('tailwindcss').Config} */
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
+  darkMode: 'class',
   theme: {
     extend: {
       fontFamily: {
@@ -8,7 +11,12 @@ export default {
         display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
       },
       colors: {
-        night: { 950: '#060a14', 900: '#0b1220', 800: '#111a2e', 700: '#1a2540', 600: '#26345a' },
+        // Theme colours come from CSS variables (index.css), so the light and dark
+        // themes swap them without changing any class names.
+        night: { 950: v('night-950'), 900: v('night-900'), 800: v('night-800'), 700: v('night-700'), 600: v('night-600') },
+        slate: { 50: v('slate-50'), 100: v('slate-100'), 200: v('slate-200'), 300: v('slate-300'), 400: v('slate-400'), 500: v('slate-500'), 600: v('slate-600'), 700: v('slate-700'), 800: v('slate-800'), 900: v('slate-900') },
+        white: v('fg'),
+        ink: '#060a14', // always dark: text on yellow buttons
         lamp: { 300: '#ffd98a', 400: '#ffc857', 500: '#f5a524' },
         safe: '#22c55e',
         risk: '#f59e0b',

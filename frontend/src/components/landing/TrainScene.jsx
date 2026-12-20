@@ -97,13 +97,13 @@ export function Train({ coaches = 3, beam = true, id = 'a', trip = 16 }) {
 function Hills() {
   return (
     <svg className="absolute bottom-16 left-0 h-24 w-full" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 80 Q100 40 200 70 T400 60 T600 75 T800 50 T1000 70 T1200 55 V100 H0 Z" fill="#0f1830" opacity=".9" />
-      <path d="M0 90 Q150 60 300 85 T600 80 T900 88 T1200 78 V100 H0 Z" fill="#0b1324" />
+      <path d="M0 80 Q100 40 200 70 T400 60 T600 75 T800 50 T1000 70 T1200 55 V100 H0 Z" style={{ fill: 'rgb(var(--hill-a))' }} opacity=".9" />
+      <path d="M0 90 Q150 60 300 85 T600 80 T900 88 T1200 78 V100 H0 Z" style={{ fill: 'rgb(var(--hill-b))' }} />
       {/* tiny houses with warm windows */}
       {[140, 480, 820, 1050].map((x, i) => (
         <g key={x} transform={`translate(${x},${i % 2 ? 66 : 70})`}>
-          <rect width="18" height="12" fill="#111a2e" />
-          <path d="M-2 0 L9 -8 L20 0 Z" fill="#111a2e" />
+          <rect width="18" height="12" style={{ fill: 'rgb(var(--house))' }} />
+          <path d="M-2 0 L9 -8 L20 0 Z" style={{ fill: 'rgb(var(--house))' }} />
           <rect x="6" y="4" width="5" height="4" fill="#ffc857" opacity=".7" className="animate-glow" style={{ animationDelay: `${i * 0.6}s` }} />
         </g>
       ))}

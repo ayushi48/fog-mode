@@ -25,7 +25,7 @@ function Panel({ icon: Icon, title, children, right, className = '' }) {
   return (
     <Tilt max={2} {...flipIn(0)} className={`card ${className}`}>
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h3 className="flex items-center gap-2 font-display font-semibold"><span className="grid h-8 w-8 place-items-center rounded-lg bg-lamp-400/10 transition group-hover:bg-lamp-400 group-hover:text-night-950"><Icon size={16} className="text-lamp-400 group-hover:text-night-950" /></span> {title}</h3>
+        <h3 className="flex items-center gap-2 font-display font-semibold"><span className="grid h-8 w-8 place-items-center rounded-lg bg-lamp-400/10 transition group-hover:bg-lamp-400 group-hover:text-ink"><Icon size={16} className="text-lamp-400 group-hover:text-ink" /></span> {title}</h3>
         {right}
       </div>
       {children}
@@ -46,7 +46,7 @@ export function WhyPanel({ ev }) {
           </li>
         ))}
         <li className="flex gap-2.5 font-semibold">
-          <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-lamp-400 text-[11px] text-night-950">=</span>
+          <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-lamp-400 text-[11px] text-ink">=</span>
           <StatusBadge level={ev.level} uncertain={ev.uncertain} small />
         </li>
       </ol>
@@ -124,7 +124,7 @@ export function NextTrainsPanel({ trains, level }) {
           const best = i === 0 && level !== 'SAFE';
           return (
             <motion.li key={tr.no + tr.dep} {...flipIn(i)} className={`relative rounded-2xl p-4 transition hover:-translate-y-1 ${best ? 'bg-lamp-400/10 ring-1 ring-lamp-400/40' : 'bg-night-950/50 ring-1 ring-white/5'}`}>
-              {best && <span className="absolute -top-2.5 left-4 rounded-full bg-lamp-400 px-2 py-0.5 text-[10px] font-bold uppercase text-night-950">{t('bestPick')}</span>}
+              {best && <span className="absolute -top-2.5 left-4 rounded-full bg-lamp-400 px-2 py-0.5 text-[10px] font-bold uppercase text-ink">{t('bestPick')}</span>}
               <div className="flex items-baseline justify-between gap-2">
                 <span className="font-display text-2xl font-bold">{fmtTime(tr.dep)}</span>
                 <span className="text-[11px] text-slate-400">{inTime(minsFromNow(tr.dep), t)}</span>
@@ -254,7 +254,7 @@ export function AdvicePanel({ onAsk }) {
   return (
     <Tilt max={2} {...flipIn(0)} className="card relative flex flex-col overflow-hidden p-0">
       <div className="flex items-center gap-3 border-b border-white/5 bg-gradient-to-r from-lamp-400/15 via-lamp-400/5 to-transparent px-5 py-4">
-        <span className="relative grid h-10 w-10 place-items-center rounded-full bg-lamp-400 text-night-950">
+        <span className="relative grid h-10 w-10 place-items-center rounded-full bg-lamp-400 text-ink">
           <Sparkles size={18} />
           <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-night-900 bg-safe" />
         </span>
@@ -281,7 +281,7 @@ export function AdvicePanel({ onAsk }) {
       <div className="border-t border-white/5 px-5 py-3">
         <div className="mb-2 flex flex-wrap gap-2">
           {tips.map((x) => (
-            <button key={x} disabled={busy} onClick={() => ask(x)} className="rounded-full border border-lamp-400/30 bg-lamp-400/5 px-3 py-1 text-xs text-lamp-300 transition hover:bg-lamp-400 hover:text-night-950 disabled:opacity-50">{x}</button>
+            <button key={x} disabled={busy} onClick={() => ask(x)} className="rounded-full border border-lamp-400/30 bg-lamp-400/5 px-3 py-1 text-xs text-lamp-300 transition hover:bg-lamp-400 hover:text-ink disabled:opacity-50">{x}</button>
           ))}
         </div>
         <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); ask(q); }}>
@@ -297,7 +297,7 @@ function Bubble({ from, children, note, error }) {
   const me = from === 'me';
   return (
     <motion.div initial={{ opacity: 0, y: 8, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} className={`flex ${me ? 'justify-end' : 'justify-start'}`}>
-      <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 ${me ? 'rounded-tr-sm bg-lamp-400 text-night-950' : error ? 'rounded-tl-sm bg-miss/15 text-red-200' : 'rounded-tl-sm bg-night-950/70 text-slate-100'}`}>
+      <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 ${me ? 'rounded-tr-sm bg-lamp-400 text-ink' : error ? 'rounded-tl-sm bg-miss/15 text-red-200' : 'rounded-tl-sm bg-night-950/70 text-slate-100'}`}>
         {children}
         {note && <p className="mt-1.5 text-[10px] text-slate-500">{note}</p>}
       </div>

@@ -19,7 +19,7 @@ function Tile({ icon: Icon, title, text, className = '', children, i = 0 }) {
     <Tilt {...flipIn(i)} outerClass={className} className="card flex flex-col overflow-hidden">
       <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-lamp-400/0 blur-3xl transition duration-500 group-hover:bg-lamp-400/15" />
       <div className="flex items-center gap-3">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-lamp-400/10 text-lamp-400 transition group-hover:bg-lamp-400 group-hover:text-night-950"><Icon size={19} /></span>
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-lamp-400/10 text-lamp-400 transition group-hover:bg-lamp-400 group-hover:text-ink"><Icon size={19} /></span>
         <h3 className="font-display font-semibold">{title}</h3>
       </div>
       <p className="mt-2 text-sm text-slate-400">{text}</p>
@@ -108,7 +108,7 @@ function WhatsAppDemo() {
     t('shLive'),
   ];
   return (
-    <div className="rounded-2xl bg-[#0b141a] p-3">
+    <div className="force-dark rounded-2xl bg-[#0b141a] p-3">
       <motion.div initial={{ opacity: 0, y: 14, scale: 0.96 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }}
         className="ml-auto max-w-[92%] rounded-2xl rounded-tr-sm bg-[#005c4b] p-3 text-[13px] leading-relaxed text-slate-100 shadow">
         <div className="mb-1 text-[11px] font-semibold text-emerald-200">{t('ld_bubbleFrom')}</div>
@@ -143,7 +143,7 @@ function LeaveNow() {
   return (
     <div className="flex items-center gap-4">
       <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="32" r="27" stroke="#1e293b" strokeWidth="6" fill="none" />
+        <circle cx="32" cy="32" r="27" className="stroke-night-700" strokeWidth="6" fill="none" />
         <circle cx="32" cy="32" r="27" stroke="#ffc857" strokeWidth="6" fill="none" strokeLinecap="round" strokeDasharray={170} strokeDashoffset={170 * (1 - pct)} transform="rotate(-90 32 32)" style={{ transition: 'stroke-dashoffset 1s linear' }} />
       </svg>
       <div>
@@ -165,7 +165,7 @@ function AiDemo() {
   }, [full]);
   return (
     <div className="space-y-2 text-sm">
-      <div className="ml-auto w-fit rounded-2xl rounded-tr-sm bg-lamp-400 px-3 py-2 font-medium text-night-950">{t('ld_aiQ')}</div>
+      <div className="ml-auto w-fit rounded-2xl rounded-tr-sm bg-lamp-400 px-3 py-2 font-medium text-ink">{t('ld_aiQ')}</div>
       <div className="flex gap-2">
         <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-night-700"><Bot size={14} className="text-lamp-400" /></span>
         <div className="min-h-[3rem] rounded-2xl rounded-tl-sm bg-night-900/80 px-3 py-2 text-slate-200">

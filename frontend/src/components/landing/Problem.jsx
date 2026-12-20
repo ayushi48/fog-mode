@@ -143,7 +143,7 @@ export function Ribbon() {
 
   return (
     <motion.div ref={ref} {...reveal} className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <div className="glow-border relative overflow-hidden rounded-3xl border border-white/10 bg-black/60 p-4 shadow-2xl sm:p-6">
+      <div className="force-dark glow-border relative overflow-hidden rounded-3xl border border-white/10 bg-night-950/95 p-4 shadow-2xl sm:p-6">
         <div className="mb-4 flex items-center justify-between">
           <span className={`flex items-center gap-2 font-display text-sm font-bold uppercase text-lamp-400 ${lang === 'hi' ? '' : 'tracking-[0.25em]'}`}>
             <span className="h-2 w-2 animate-pulse rounded-full bg-lamp-400" />

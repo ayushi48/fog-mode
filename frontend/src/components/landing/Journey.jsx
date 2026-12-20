@@ -30,8 +30,8 @@ function RouteMap({ progress, step }) {
   const color = lvl ? LEVEL[lvl].dot : '#ffc857';
   return (
     <svg viewBox="0 0 600 260" className="mx-auto max-h-[34vh] w-full" aria-hidden="true">
-      <path d={ROUTE} stroke="#26345a" strokeWidth="10" strokeLinecap="round" fill="none" />
-      <path d={ROUTE} stroke="#334155" strokeWidth="10" strokeDasharray="2 14" strokeLinecap="round" fill="none" />
+      <path d={ROUTE} className="stroke-night-600" strokeWidth="10" strokeLinecap="round" fill="none" />
+      <path d={ROUTE} className="stroke-slate-600" strokeWidth="10" strokeDasharray="2 14" strokeLinecap="round" fill="none" />
       <motion.path ref={pathRef} d={ROUTE} stroke={color} strokeWidth="4" strokeLinecap="round" fill="none" style={{ pathLength: progress }} />
       {[
         { x: 40, y: 210, c: 'NDLS' },
@@ -39,8 +39,8 @@ function RouteMap({ progress, step }) {
         { x: 560, y: 70, c: 'PNBE' },
       ].map((s) => (
         <g key={s.c}>
-          <circle cx={s.x} cy={s.y} r="9" fill="#0b1220" stroke="#ffc857" strokeWidth="3" />
-          <text x={s.c === 'CNB' ? s.x + 16 : s.x} y={s.c === 'CNB' ? s.y + 26 : s.y + 30} textAnchor={s.c === 'CNB' ? 'start' : 'middle'} fill="#cbd5e1" fontSize="14" fontWeight="600">{stn(s.c, lang)}</text>
+          <circle cx={s.x} cy={s.y} r="9" className="fill-night-900" stroke="#ffc857" strokeWidth="3" />
+          <text x={s.c === 'CNB' ? s.x + 16 : s.x} y={s.c === 'CNB' ? s.y + 26 : s.y + 30} textAnchor={s.c === 'CNB' ? 'start' : 'middle'} className="fill-slate-300" fontSize="14" fontWeight="600">{stn(s.c, lang)}</text>
         </g>
       ))}
       <g transform={`translate(${pt.x},${pt.y})`}>
@@ -105,7 +105,7 @@ export default function Journey() {
               {STEPS.map((x, i) => (
                 <li key={x.t} className={`relative ${i === step ? '' : 'hidden sm:block'}`}>
                   <motion.div animate={{ opacity: i === step ? 1 : 0.45 }} className={`flex gap-4 rounded-2xl border px-4 py-3 transition-colors ${i === step ? 'border-lamp-400/40 bg-lamp-400/5 shadow-[0_0_40px_-12px_rgba(255,200,87,.45)]' : 'border-transparent'}`}>
-                    <motion.span animate={{ scale: i === step ? 1.1 : 1 }} className={`relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-lg ${i <= step ? 'bg-lamp-400 text-night-950' : 'bg-night-800 text-slate-500'}`}><x.icon size={15} /></motion.span>
+                    <motion.span animate={{ scale: i === step ? 1.1 : 1 }} className={`relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-lg ${i <= step ? 'bg-lamp-400 text-ink' : 'bg-night-800 text-slate-500'}`}><x.icon size={15} /></motion.span>
                     <div className="min-w-0">
                       <h3 className="font-display font-semibold">{i + 1}. {t(x.t)}</h3>
                       <AnimatePresence initial={false}>

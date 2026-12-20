@@ -4,7 +4,7 @@ import { AnimatePresence, MotionConfig, motion, useScroll, useSpring, useTransfo
 import { Menu, TrainFront, X } from 'lucide-react';
 import { useAuth } from '../auth/AuthProvider.jsx';
 import { useLang } from '../lib/i18n.jsx';
-import { Logo, FogBackground, LangToggle } from '../components/Brand.jsx';
+import { Logo, FogBackground, LangToggle, ThemeToggle } from '../components/Brand.jsx';
 import Hero from '../components/landing/Hero.jsx';
 import Problem, { Ribbon, Stats } from '../components/landing/Problem.jsx';
 import Journey from '../components/landing/Journey.jsx';
@@ -12,10 +12,11 @@ import AlertBrain from '../components/landing/AlertBrain.jsx';
 import Features from '../components/landing/Features.jsx';
 import { Aws, Faq } from '../components/landing/AwsFaq.jsx';
 import TrainScene from '../components/landing/TrainScene.jsx';
+import LiveFog from '../components/landing/LiveFog.jsx';
 import { DemoButton, reveal } from '../components/landing/shared.jsx';
 import { CursorLight } from '../components/fx.jsx';
 
-const NAV = [['#problem', 'ld_navProblem'], ['#how', 'ld_navHow'], ['#brain', 'ld_navBrain'], ['#features', 'ld_navFeatures'], ['#aws', 'ld_navAws'], ['#faq', 'ld_navFaq']];
+const NAV = [['#problem', 'ld_navProblem'], ['#live', 'ld_navLive'], ['#how', 'ld_navHow'], ['#brain', 'ld_navBrain'], ['#features', 'ld_navFeatures'], ['#aws', 'ld_navAws'], ['#faq', 'ld_navFaq']];
 
 // A small train that rides a rail under the menu as you scroll down the page.
 function ScrollRail() {
@@ -25,7 +26,7 @@ function ScrollRail() {
   return (
     <div className="relative h-[3px] bg-white/5">
       <motion.div className="absolute inset-y-0 left-0 bg-gradient-to-r from-lamp-500 to-lamp-300" style={{ width: useTransform(p, (v) => `${v * 100}%`) }} />
-      <motion.span className="absolute -top-[8px] grid h-[19px] w-[22px] place-items-center rounded-md bg-lamp-400 text-night-950 shadow-[0_0_12px_rgba(255,200,87,.6)]" style={{ left }} aria-hidden="true"><TrainFront size={13} /></motion.span>
+      <motion.span className="absolute -top-[8px] grid h-[19px] w-[22px] place-items-center rounded-md bg-lamp-400 text-ink shadow-[0_0_12px_rgba(255,200,87,.6)]" style={{ left }} aria-hidden="true"><TrainFront size={13} /></motion.span>
     </div>
   );
 }
@@ -42,7 +43,8 @@ function Header() {
           {NAV.map(([href, k]) => <a key={href} href={href} className="transition hover:text-lamp-300">{t(k)}</a>)}
         </nav>
         <div className="flex items-center gap-2">
-          <LangToggle />
+          <ThemeToggle />
+            <LangToggle />
           {user ? <Link to="/app" className="btn-primary">{t('myTrips')}</Link> : (
             <>
               <Link to="/login" className="btn-ghost hidden sm:inline-flex">{t('ld_login')}</Link>
@@ -95,6 +97,7 @@ export default function Landing() {
         <Header />
         <Hero />
         <Stats />
+        <LiveFog />
         <Ribbon />
         <Problem />
         <Journey />

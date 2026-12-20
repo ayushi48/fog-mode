@@ -18,7 +18,7 @@ function Step({ n, title, done, last, children, i }) {
     <motion.section {...flipIn(i)} className="relative pl-12 sm:pl-14">
       {!last && <span className="absolute bottom-[-20px] left-[17px] top-11 w-[2px] bg-white/10 sm:left-[19px]" />}
       {!last && <motion.span className="absolute left-[17px] top-11 w-[2px] origin-top bg-lamp-400 sm:left-[19px]" style={{ bottom: -20 }} initial={{ scaleY: 0 }} animate={{ scaleY: done ? 1 : 0 }} transition={{ duration: 0.6 }} />}
-      <span className={`absolute left-0 top-1 grid h-9 w-9 place-items-center rounded-xl font-display font-bold transition sm:h-10 sm:w-10 ${done ? 'bg-lamp-400 text-night-950 shadow-[0_0_20px_-4px_rgba(255,200,87,.8)]' : 'border border-white/15 bg-night-900 text-slate-300'}`}>
+      <span className={`absolute left-0 top-1 grid h-9 w-9 place-items-center rounded-xl font-display font-bold transition sm:h-10 sm:w-10 ${done ? 'bg-lamp-400 text-ink shadow-[0_0_20px_-4px_rgba(255,200,87,.8)]' : 'border border-white/15 bg-night-900 text-slate-300'}`}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.span key={done ? 'y' : 'n'} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.4, opacity: 0 }}>{done ? <Check size={18} /> : n}</motion.span>
         </AnimatePresence>
@@ -327,9 +327,9 @@ export default function NewTrip() {
             <div className="grid gap-3 sm:grid-cols-2">
               {TRANSFER.map((o) => (
                 <motion.button whileHover={{ y: -3 }} whileTap={{ scale: 0.97 }} type="button" key={o.id} onClick={() => setTransfer(o.id)} className={`relative flex items-center gap-3 overflow-hidden rounded-xl border p-3 text-left transition ${transfer === o.id ? 'border-lamp-400 bg-lamp-400/10 shadow-[0_0_24px_-10px_rgba(255,200,87,.9)]' : 'border-white/10 hover:border-white/25'}`}>
-                  <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl transition ${transfer === o.id ? 'bg-lamp-400 text-night-950' : 'bg-night-900 text-lamp-400'}`}><o.icon size={19} /></span>
+                  <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl transition ${transfer === o.id ? 'bg-lamp-400 text-ink' : 'bg-night-900 text-lamp-400'}`}><o.icon size={19} /></span>
                   <span><b className="block text-sm">{t(o.title)}</b><span className="text-xs text-slate-400">{o.min ? t('mins', { m: o.min }) : t(o.text)}</span></span>
-                  {transfer === o.id && <motion.span layoutId="tr-pick" className="absolute right-3 top-3 grid h-5 w-5 place-items-center rounded-full bg-lamp-400 text-night-950"><Check size={12} /></motion.span>}
+                  {transfer === o.id && <motion.span layoutId="tr-pick" className="absolute right-3 top-3 grid h-5 w-5 place-items-center rounded-full bg-lamp-400 text-ink"><Check size={12} /></motion.span>}
                 </motion.button>
               ))}
             </div>
@@ -368,7 +368,7 @@ export default function NewTrip() {
         <aside className="hidden lg:block">
           <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }} className="sticky top-24">
             <div className="card glow-border relative overflow-hidden p-0">
-              <div className="bg-gradient-to-r from-lamp-400 to-lamp-500 px-5 py-3 text-night-950">
+              <div className="bg-gradient-to-r from-lamp-400 to-lamp-500 px-5 py-3 text-ink">
                 <div className="flex items-center justify-between font-display font-bold"><span className="flex items-center gap-2"><Ticket size={16} /> {t('ntTicket')}</span><span className="text-xs">{pct}%</span></div>
                 <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-night-950/20"><motion.div className="h-full bg-night-950/70" animate={{ width: `${pct}%` }} /></div>
               </div>

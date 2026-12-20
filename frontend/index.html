@@ -8,6 +8,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      // Theme before first paint (light by default; saved choice wins).
+      try { if (localStorage.getItem('fm-theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+    </script>
     <title>Fog Mode — Never miss your connecting train</title>
   </head>
   <body class="bg-night-950 text-slate-100">

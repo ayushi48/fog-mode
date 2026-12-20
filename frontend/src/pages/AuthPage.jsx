@@ -60,14 +60,17 @@ export default function AuthPage({ mode }) {
             </button>
           </div>
 
-          <button
-            disabled={!!busy}
-            onClick={() => run('google', loginGoogle)}
-            className="btn-ghost mt-4 w-full bg-white text-night-950 hover:bg-slate-100"
-            title={googleAvailable ? '' : 'Google login works only on the AWS version'}
-          >
-            <GoogleIcon /> {busy === 'google' ? 'Opening Google…' : 'Continue with Google'}
-          </button>
+          {/* Google shows only when it is set up in Cognito (VITE_GOOGLE_ENABLED=true).
+              Without it Cognito says "Login option is not available". */}
+          {googleAvailable && (
+            <button
+              disabled={!!busy}
+              onClick={() => run('google', loginGoogle)}
+              className="btn mt-4 w-full border border-[#dadce0] bg-[#ffffff] text-[#1f1f1f] hover:bg-[#f8f9fa]"
+            >
+              <GoogleIcon /> {busy === 'google' ? 'Opening Google…' : 'Continue with Google'}
+            </button>
+          )}
 
           <div className="my-5 flex items-center gap-3 text-xs text-slate-500"><div className="h-px flex-1 bg-white/10" /> or with email <div className="h-px flex-1 bg-white/10" /></div>
 

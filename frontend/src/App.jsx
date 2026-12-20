@@ -7,12 +7,21 @@ import NewTrip from './pages/NewTrip.jsx';
 import TripDetail from './pages/TripDetail.jsx';
 import SharePage from './pages/SharePage.jsx';
 import AppShell, { ProtectedRoute } from './components/AppShell.jsx';
+import { CornerToggles } from './components/Brand.jsx';
 
 const inApp = (el) => (
   <ProtectedRoute>
     <AppShell>{el}</AppShell>
   </ProtectedRoute>
 );
+
+// Pages without a menu bar (login, sign-up, share, not found) get the
+// theme + language buttons in the top corner.
+function Corner() {
+  const { pathname } = useLocation();
+  if (pathname === '/' || pathname.startsWith('/app')) return null;
+  return <CornerToggles />;
+}
 
 // Every new page opens at the top (not where the last page was scrolled to).
 function ScrollToTop() {
@@ -27,6 +36,7 @@ export default function App() {
   return (
     <>
     <ScrollToTop />
+    <Corner />
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/login" element={<AuthPage mode="login" />} />

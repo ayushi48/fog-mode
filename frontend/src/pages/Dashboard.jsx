@@ -30,7 +30,7 @@ function MiniRoute({ trip, lang }) {
         {[0, 50, 100].map((x) => (
           <span key={x} className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-lamp-400 bg-night-900" style={{ left: `${x}%` }} />
         ))}
-        <motion.span className="absolute top-1/2 grid h-6 w-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-night-950" style={{ background: color }} initial={{ left: '0%' }} animate={{ left: `${at}%` }} transition={{ duration: 1.2, ease: 'easeOut' }}>
+        <motion.span className="absolute top-1/2 grid h-6 w-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-ink" style={{ background: color }} initial={{ left: '0%' }} animate={{ left: `${at}%` }} transition={{ duration: 1.2, ease: 'easeOut' }}>
           {level && <span className="absolute inset-0 rounded-full animate-pulseRing" style={{ background: color }} />}
           <TrainFront size={13} className="relative" />
         </motion.span>

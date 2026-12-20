@@ -194,7 +194,7 @@ function RuleSlider() {
           {RULES.map((r, i) => (
             <Tilt key={r.t} outerClass={`w-[300px] shrink-0 sm:w-[360px] ${i % 2 ? 'rotate-1' : '-rotate-1'}`} className="card min-h-[260px] overflow-hidden p-6">
               <span className="absolute -right-2 -top-6 font-display text-[110px] font-bold leading-none text-white/[.04]">{i + 1}</span>
-              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-lamp-400/10 text-lamp-400 transition group-hover:bg-lamp-400 group-hover:text-night-950"><r.icon size={22} /></span>
+              <span className="grid h-12 w-12 place-items-center rounded-2xl bg-lamp-400/10 text-lamp-400 transition group-hover:bg-lamp-400 group-hover:text-ink"><r.icon size={22} /></span>
               <h4 className="mt-5 font-display text-xl font-semibold">{t(r.t)}</h4>
               <p className="mt-2 text-slate-400">{t(r.d)}</p>
             </Tilt>
