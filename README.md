@@ -1,19 +1,28 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=F7A800&center=true&vCenter=true&width=720&lines=Two+trains.+One+foggy+night.;Will+you+make+your+connection%3F;Warned+early%2C+with+your+next+option." alt="Typing SVG" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:4FA3E0,50:8CCBF2,100:D6EEFB&height=230&section=header&text=Fog%20Mode&fontSize=68&fontColor=0B2A4A&fontAlignY=36&desc=Your%20first%20train%20is%20late.%20Will%20you%20make%20the%20second%3F&descSize=22&descAlignY=58&descColor=0B2A4A" alt="Fog Mode - Your first train is late. Will you make the second?" width="100%" />
 
-# 🌫️ Fog Mode
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=2B7BB9&center=true&vCenter=true&width=720&lines=Two+trains.+One+foggy+night.;Will+you+make+your+connection%3F;Warned+early%2C+with+your+next+option." alt="Typing SVG" />
 
-### Your first train is late. Will you make the second?
+<br/>
 
-[![Live App](https://img.shields.io/badge/Live_App-Try_it_now-ffc857?style=for-the-badge)](https://main.dvf9ekhu670u4.amplifyapp.com)
+[![Live App](https://img.shields.io/badge/LIVE_APP-Try_it_now-4FA3E0?style=for-the-badge&logo=amazonaws&logoColor=white)](https://main.dvf9ekhu670u4.amplifyapp.com)
+[![Demo Video](https://img.shields.io/badge/DEMO_VIDEO-Under_3_min-0B5CAD?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/Q470mlnriFE)
+[![Ayushi](https://img.shields.io/badge/GITHUB-Ayushi_Kumari-1F2937?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ayushi48)
+[![Shubham](https://img.shields.io/badge/GITHUB-Shubham_Kumar-1F2937?style=for-the-badge&logo=github&logoColor=white)](https://github.com/shubham-kumar145)
+
+<br/>
+
+<img src="https://skillicons.dev/icons?i=react,nodejs,express,tailwind,vite,js,aws&theme=light" alt="Tech stack" />
+
+<br/><br/>
 
 ![AWS](https://img.shields.io/badge/AWS-Serverless-232F3E?style=flat-square)
 ![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![Node.js](https://img.shields.io/badge/Node.js-22-339933?style=flat-square&logo=nodedotjs&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-17_passing-22c55e?style=flat-square)
 ![Languages](https://img.shields.io/badge/UI-English_%7C_Hindi-f97316?style=flat-square)
- 
+
 </div>
 
 Fog Mode is for people taking two trains home in winter fog. Enter both legs of the trip. Fog Mode watches the live delay, warns you early if your connection is at risk, and shows the next train you can take.
